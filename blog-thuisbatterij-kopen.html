@@ -113,9 +113,8 @@
     border-bottom: 1px solid var(--gray-200);
   }
   .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .nav-logo-icon { width: 34px; height: 34px; }
-  .nav-logo-text { font-family: var(--font-display); font-size: 22px; color: var(--green-800); letter-spacing: -0.3px; }
-  .nav-logo-text span { color: var(--green-400); }
+  .nav-logo-img { height: 44px; width: auto; }
+
   .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
   .nav-links a { text-decoration: none; font-size: 15px; color: var(--gray-600); transition: color 0.2s; }
   .nav-links a:hover { color: var(--green-800); }
@@ -326,13 +325,7 @@
 <!-- NAV -->
 <nav>
   <a class="nav-logo" href="index.html">
-    <svg class="nav-logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="64" height="64" rx="16" fill="#0F4A2A"/>
-      <path d="M32 10L48 21V43L32 54L16 43V21L32 10Z" stroke="#2DBD6E" stroke-width="2.4" fill="none"/>
-      <path d="M32 20V44M22 26L42 38M22 38L42 26" stroke="#2DBD6E" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="32" cy="32" r="5" fill="#2DBD6E"/>
-    </svg>
-    <span class="nav-logo-text">Energ<span>x</span></span>
+    <img src="/energx-logo.png" alt="Energx" class="nav-logo-img">
   </a>
   <ul class="nav-links">
     <li><a href="energx-laadpaal.html">Laadpaal</a></li>
