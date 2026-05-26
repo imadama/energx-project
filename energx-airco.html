@@ -199,7 +199,7 @@
     box-shadow: 0 8px 32px rgba(15,74,42,0.10);
   }
   .product-main-img img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 24px; }
-  .product-thumb-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .product-thumb-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .product-thumb {
     border-radius: 14px; overflow: hidden; background: var(--gray-100);
     aspect-ratio: 1; cursor: pointer;
@@ -575,17 +575,20 @@
       <!-- Afbeeldingen links -->
       <div class="product-image-stack fade-up">
         <div class="product-main-img" id="mainImgWrap">
-          <img id="mainImg" src="/images/mitsubishi-msz-hr25-set.jpg" alt="Mitsubishi MSZ-HR25VFK split-unit airco set" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;padding:2rem;text-align:center;color:var(--gray-400);font-size:14px;\'>Productfoto volgt</div>'">
+          <img id="mainImg" src="/images/Afbeelding-WSH-HR25-VFK.webp" alt="Mitsubishi MSZ-HR25VFK split-unit airco set">
         </div>
         <div class="product-thumb-row">
-          <div class="product-thumb active" onclick="setMainImg('/images/mitsubishi-msz-hr25-set.jpg', this)">
-            <img src="/images/mitsubishi-msz-hr25-set.jpg" alt="Mitsubishi set" onerror="this.parentElement.style.background='var(--gray-200)'">
+          <div class="product-thumb active" onclick="setMainImg('/images/Afbeelding-WSH-HR25-VFK.webp', this)">
+            <img src="/images/Afbeelding-WSH-HR25-VFK.webp" alt="Mitsubishi set binnen- en buitenunit">
           </div>
-          <div class="product-thumb" onclick="setMainImg('/images/mitsubishi-msz-hr25-binnenunit.jpg', this)">
-            <img src="/images/mitsubishi-msz-hr25-binnenunit.jpg" alt="Binnenunit" onerror="this.parentElement.style.background='var(--gray-200)'">
+          <div class="product-thumb" onclick="setMainImg('/images/Afbeelding-MSZ-HR25-VFK.webp', this)">
+            <img src="/images/Afbeelding-MSZ-HR25-VFK.webp" alt="Mitsubishi binnenunit">
           </div>
-          <div class="product-thumb" onclick="setMainImg('/images/mitsubishi-msz-hr25-buitenunit.jpg', this)">
-            <img src="/images/mitsubishi-msz-hr25-buitenunit.jpg" alt="Buitenunit" onerror="this.parentElement.style.background='var(--gray-200)'">
+          <div class="product-thumb" onclick="setMainImg('/images/Afbeelding-MUZ-HR25VF.webp', this)">
+            <img src="/images/Afbeelding-MUZ-HR25VF.webp" alt="Mitsubishi buitenunit">
+          </div>
+          <div class="product-thumb" onclick="setMainImg('/images/Afbeelding-Infraroodbediening-MSZ-HR-VFK2.webp', this)">
+            <img src="/images/Afbeelding-Infraroodbediening-MSZ-HR-VFK2.webp" alt="Afstandsbediening">
           </div>
         </div>
       </div>
