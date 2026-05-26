@@ -1069,6 +1069,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
+  const ENERGX_API_KEY = 'enx_3DjUEEFdCM3npHcypOfqSHeO5w2nOp77kO9JIhs5';
+
   /* ── THUMBNAIL SWITCHER ── */
   function setMainImg(src, thumbEl) {
     document.getElementById('mainImg').src = src;
@@ -1134,86 +1136,52 @@
     }
     errorEl.textContent = '';
 
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-    const groen = [15, 74, 42];
-    const lichtgrijs = [240, 244, 241];
-    const donker = [9, 15, 12];
-    const grijs = [74, 97, 82];
-
-    doc.setFillColor(...groen);
-    doc.rect(0, 0, 210, 28, 'F');
-    doc.setTextColor(255, 255, 255);
-    doc.setFontSize(18);
-    doc.setFont('helvetica', 'bold');
-    doc.text('Energx — Offerte aanvraag airco', 14, 17);
-    doc.setFontSize(9);
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(200, 235, 215);
-    const datum = new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
-    doc.text(datum, 196, 17, { align: 'right' });
-
-    let y = 38;
-
-    function sectie(titel) {
-      doc.setFillColor(...lichtgrijs);
-      doc.roundedRect(14, y, 182, 8, 2, 2, 'F');
-      doc.setFontSize(10);
-      doc.setFont('helvetica', 'bold');
-      doc.setTextColor(...groen);
-      doc.text(titel, 18, y + 5.5);
-      y += 13;
-    }
-
-    function rij(label, waarde) {
-      doc.setFontSize(10);
-      doc.setFont('helvetica', 'normal');
-      doc.setTextColor(...grijs);
-      doc.text(label, 18, y);
-      doc.setFont('helvetica', 'bold');
-      doc.setTextColor(...donker);
-      doc.text(waarde || '—', 90, y);
-      y += 7;
-    }
-
-    sectie('Contactgegevens');
-    rij('Naam', ((voornaam + ' ' + achternaam).trim()) || '—');
-    rij('E-mailadres', email || '—');
-    rij('Telefoonnummer', telefoon || '—');
-    rij('Postcode & huisnummer', ((postcode + ' ' + huisnummer).trim()) || '—');
     const selectedContactCard = document.querySelector('.contact-card.selected');
-    const contactPrefLabel = { whatsapp: 'WhatsApp', bellen: 'Bellen', email: 'E-mail' };
-    rij('Contactvoorkeur', contactPrefLabel[selectedContactCard?.dataset.type] || '—');
-    y += 4;
+    const commPref = selectedContactCard ? selectedContactCard.dataset.type : 'email';
 
-    sectie('Airco wensen');
-    rij('Gebruik', getSelected('qGebruik'));
-    rij('Aantal ruimtes', getSelected('qRuimtes'));
-    const opp = document.getElementById('fOppervlakte').value;
-    rij('Oppervlakte (m²)', opp ? opp + ' m²' : '—');
-    y += 4;
+    const btn = document.querySelector('#step3 .form-submit');
+    const origText = btn.textContent;
+    btn.textContent = 'Even geduld...';
+    btn.disabled = true;
 
-    sectie('Woninggegevens');
-    rij('Woningtype', getSelected('qWoning'));
-    rij('Verdieping binnenunit', getSelected('qEtage'));
-    rij('Locatie buitenunit', getSelected('qDak'));
-    y += 4;
+    const payload = {
+      customer: {
+        name:        `${voornaam} ${achternaam}`.trim(),
+        email,
+        phone:       telefoon || undefined,
+        postalcode:  postcode || undefined,
+        housenumber: huisnummer || undefined,
+        country:     'NL',
+      },
+      communicationPreference: commPref,
+      offerTemplateId: 'airco',
+      details: {
+        gebruik:     getSelected('qGebruik'),
+        ruimtes:     getSelected('qRuimtes'),
+        oppervlakte: document.getElementById('fOppervlakte').value || null,
+        woningtype:  getSelected('qWoning'),
+        etage:       getSelected('qEtage'),
+        buitenunit:  getSelected('qDak'),
+      },
+    };
 
-    sectie('Product');
-    rij('Model', 'Mitsubishi Electric MSZ-HR25VFK');
-    rij('Vanaf prijs', '€2.200 incl. BTW (all-in)');
-
-    doc.setFillColor(...groen);
-    doc.rect(0, 282, 210, 15, 'F');
-    doc.setFontSize(8);
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(200, 235, 215);
-    doc.text('Energx.nl  ·  info@energx.nl  ·  Lokale installateurs voor airco, warmtepompen, laadpalen & thuisbatterijen', 105, 291, { align: 'center' });
-
-    doc.save('offerte-aanvraag-airco-energx.pdf');
-
-    document.querySelectorAll('.form-step-item').forEach(el => el.classList.add('done'));
-    goToSlide(3);
+    try {
+      const resp = await fetch('https://crm.energx.nl/api/v1/offer', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Api-Key': ENERGX_API_KEY },
+        body:    JSON.stringify(payload),
+      });
+      if (resp.ok) {
+        document.querySelectorAll('.form-step-item').forEach(el => el.classList.add('done'));
+        goToSlide(3);
+      } else {
+        throw new Error('API error');
+      }
+    } catch {
+      btn.textContent = origText;
+      btn.disabled = false;
+      errorEl.textContent = 'Er ging iets mis. Probeer het opnieuw of mail info@energx.nl';
+    }
   }
 
   /* ── SCROLL ANIMATIONS ── */
