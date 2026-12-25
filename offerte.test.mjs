@@ -42,9 +42,20 @@ test('Keep all four planning values and never retry without the selected answer'
       calls.push(payload)
       throw Object.assign(new Error(), { status: 422, errors: {details:['Onbekende detailvelden: planning']} })
     }
-    runInNewContext(readFileSync('public/energx-offerte.js','utf8'), {window,document,sendOffer})
+    runInNewContext(readFileSync('public/energx-offerte.js','utf8'), {window,document,sendOffer,URLSearchParams})
     await assert.rejects(window.EnergxOfferte.verstuur({details:{}}))
     assert.equal(calls.length, 1)
     assert.equal(calls[0].details.planning, value)
+  }
+})
+test('Send the ad source from the page address, and nothing without one', async () => {
+  for (const [search, bron] of [['?utm_source=google', 'google'], ['', undefined], ['?utm_source=' + 'x'.repeat(80), 'x'.repeat(50)]]) {
+    let sent
+    const window = { location: { search } }
+    const document = { getElementById: () => null, querySelector: () => null }
+    const sendOffer = async payload => { sent = payload; return {} }
+    runInNewContext(readFileSync('public/energx-offerte.js','utf8'), {window,document,sendOffer,URLSearchParams})
+    await window.EnergxOfferte.verstuur({details:{}})
+    assert.equal(sent.bron, bron)
   }
 })

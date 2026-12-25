@@ -55,6 +55,10 @@
   async function verstuur(payload) {
     const planning = document.querySelector('input[name="planning"]:checked')?.value;
     if (planning) payload.details = { ...payload.details, planning };
+    /* Waar de bezoeker vandaan komt, bijvoorbeeld een advertentie met ?utm_source=google.
+       Zonder bron vult het CRM zelf "website" in. */
+    const bron = new URLSearchParams(window.location?.search).get('utm_source')?.trim().slice(0, 50);
+    if (bron) payload.bron = bron;
     if (foto?.files[0]) {
       try {
         payload.fotos = { meterkast: await preparePhoto(foto.files[0]) };
