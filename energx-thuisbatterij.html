@@ -1484,6 +1484,11 @@
           <label><input type="radio" name="planning" value="orienteren"><span>Ik kijk nog rond</span></label>
         </div>
       </fieldset>
+      <div class="meterkast-keuze">
+        <label for="meterkastFoto" class="form-label">Foto van je meterkast (optioneel)</label>
+        <input id="meterkastFoto" type="file" accept="image/jpeg,image/png,image/webp">
+        <button type="button" id="wisFoto" hidden>Verwijderen</button>
+      </div>
 
       <div class="form-group" style="margin-top:8px;">
         <label class="form-label" style="font-size:11px;margin-bottom:12px;">Hoe nemen wij het liefst contact op?</label>
@@ -1542,7 +1547,7 @@
         </svg>
       </div>
       <div class="success-title">Aanvraag ontvangen!</div>
-      <p class="success-sub">Je offerte is onderweg naar je mailbox.<br>Binnen enkele minuten ontvang je een persoonlijk voorstel.</p>
+      <p class="success-sub">We bekijken je aanvraag en nemen contact met je op voor een persoonlijk voorstel.</p>
       <div class="foto-tip">
         <strong>Heb je een foto van je meterkast?</strong>
         Open het deurtje en maak een foto waarop alle schakelaars te zien zijn. Dan ziet de installateur vooraf of er nog ruimte is.
@@ -1804,8 +1809,8 @@
   </div>
 </footer>
 
-<script src="/offerte-dev.js"></script>
-<script src="/energx-offerte.js"></script>
+<script src="/offerte.js"></script>
+<script src="/energx-offerte.js?v=crm2"></script>
 <script>
 
   // ── HAMBURGER ──
@@ -1935,10 +1940,10 @@
     try {
       await EnergxOfferte.verstuur(payload);
       goToSlide(5);
-    } catch {
+    } catch (err) {
       btn.textContent = origText;
       btn.disabled = false;
-      document.getElementById('formErrorMsg').textContent = 'Er ging iets mis. Probeer het opnieuw of mail info@energx.nl';
+      document.getElementById('formErrorMsg').textContent = EnergxOfferte.foutmelding(err);
     }
   }
 

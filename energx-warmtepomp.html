@@ -264,7 +264,7 @@
   .form-slides { display: flex; flex-direction: row; transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1); will-change: transform; }
 
   .form-section { min-width: 100%; width: 100%; flex-shrink: 0; box-sizing: border-box; padding: 32px; padding-bottom: 36px; }
-  .form-success { display: none; padding: 40px; text-align: center; }
+  .form-success { padding: 40px; text-align: center; }
   .form-section-title { font-family: var(--font-display); font-size: 22px; color: var(--white); margin-bottom: 6px; }
   .form-section-sub { font-size: 14px; color: rgba(255,255,255,0.72); margin-bottom: 28px; font-weight: 300; }
 
@@ -912,7 +912,7 @@
         <!-- STAP 3: Contactgegevens -->
         <div class="form-section" id="step3">
           <div class="form-section-title">Bijna klaar — jouw gegevens</div>
-          <div class="form-section-sub">We sturen je offerte direct naar je e-mailadres.</div>
+          <div class="form-section-sub">We nemen contact op om je aanvraag te bespreken.</div>
 
           <div class="form-row">
             <div class="form-group">
@@ -959,6 +959,16 @@
             <label class="form-label">Opmerkingen (optioneel)</label>
             <input type="text" id="fOpmerkingen" class="form-input" placeholder="Bijv. huidige situatie, specifieke wensen...">
           </div>
+
+          <fieldset class="planning">
+        <legend class="form-label">Wanneer wil je het regelen?</legend>
+        <div class="planning-opties">
+          <label><input type="radio" name="planning" value="zo_snel_mogelijk"><span>Zo snel mogelijk</span></label>
+          <label><input type="radio" name="planning" value="binnen_3_maanden"><span>Binnen 3 maanden</span></label>
+          <label><input type="radio" name="planning" value="later_dit_jaar"><span>Later</span></label>
+          <label><input type="radio" name="planning" value="orienteren"><span>Ik kijk nog rond</span></label>
+        </div>
+      </fieldset>
 
           <div class="form-group" style="margin-top:8px;">
             <label class="form-label" style="font-size:11px;margin-bottom:12px;">Hoe nemen wij het liefst contact op?</label>
@@ -1127,7 +1137,8 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="/offerte-dev.js"></script>
+<script src="/offerte.js"></script>
+<script src="/energx-offerte.js?v=crm2"></script>
 <script>
   function selectMerk(el, value) {
     document.querySelectorAll('#qMerk .choice-card').forEach(c => c.classList.remove('selected'));
@@ -1170,8 +1181,10 @@
     const wrapper = document.getElementById(wrapperId);
     if (!input.files || !input.files[0]) return;
     const existing = wrapper.querySelector('img.preview-img');
-    if (existing) URL.revokeObjectURL(existing.src);
-    if (existing) existing.remove();
+    if (existing) {
+      URL.revokeObjectURL(existing.src);
+      existing.remove();
+    }
     const img = document.createElement('img');
     img.className = 'preview-img';
     img.src = URL.createObjectURL(input.files[0]);
@@ -1212,21 +1225,6 @@
     if (card) card.classList.add('selected');
   }
 
-  async function preparePhoto(file) {
-    const bitmap = await createImageBitmap(file);
-    const canvas = document.createElement('canvas');
-    const scale = Math.min(1, 1000 / Math.max(bitmap.width, bitmap.height));
-    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    bitmap.close();
-    for (const quality of [0.8, 0.6, 0.4, 0.25]) {
-      const jpeg = canvas.toDataURL('image/jpeg', quality).split(',')[1];
-      if (jpeg && jpeg.length <= 350000) return jpeg;
-    }
-    throw new Error('Foto te groot');
-  }
-
   async function submitForm() {
     const value = id => document.getElementById(id).value.trim();
     const error = document.getElementById('formErrorMsg');
@@ -1248,10 +1246,10 @@
         afvoer_buiten: 'fotoAfvoerBuiten', meterkast: 'fotoMeterkast', buitenunit: 'fotoBuiten' };
       for (const [key, id] of Object.entries(fields)) {
         const file = document.getElementById(id).files[0];
-        if (file) fotos[key] = await preparePhoto(file);
+        if (file) fotos[key] = await EnergxOfferte.preparePhoto(file);
       }
       preparing = false;
-      await sendOffer({
+      await EnergxOfferte.verstuur({
         customer: {
           name: [value('fVoornaam'), value('fAchternaam')].join(' ').trim(),
           email: value('fEmail'), phone: value('fTelefoon'), country: 'NL',

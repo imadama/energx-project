@@ -1,4 +1,4 @@
-/* Gedeelde hulpfuncties voor de offerteformulieren (laadpaal, thuisbatterij, airco).
+/* Gedeelde hulpfuncties voor de offerteformulieren (laadpaal, thuisbatterij, airco en warmtepomp).
    Het versturen zelf gebeurt door sendOffer() uit het script dat hiervoor wordt geladen. */
 (function () {
   /* Prijzen zonder btw, gelijk aan de producten in het CRM (LaadpaalCompleteSeeder).
@@ -29,20 +29,52 @@
     el.hidden = false;
   }
 
-  /* Stuurt de gekozen planning mee. Het CRM weigert velden die het nog niet kent, voordat er
-     iets is opgeslagen. Alleen in dat geval sturen we de aanvraag nog een keer, zonder planning. */
-  async function verstuur(payload) {
-    const planning = document.querySelector('input[name="planning"]:checked')?.value;
-    if (!planning) return sendOffer(payload);
-    try {
-      return await sendOffer({ ...payload, details: { ...payload.details, planning } });
-    } catch (err) {
-      const planningOnbekend = err.status === 422 && (err.errors?.details || [])
-        .some(m => /Onbekende detailvelden:.*\bplanning\b/.test(m));
-      if (!planningOnbekend) throw err;
-      return sendOffer(payload);
+  async function preparePhoto(file) {
+    const bitmap = await createImageBitmap(file);
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(1, 1000 / Math.max(bitmap.width, bitmap.height));
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    for (const quality of [0.8, 0.6, 0.4, 0.25]) {
+      const jpeg = canvas.toDataURL('image/jpeg', quality).split(',')[1];
+      if (jpeg && jpeg.length <= 350000) return jpeg;
     }
+    throw new Error('Foto te groot');
   }
 
-  window.EnergxOfferte = { euro, laadpaalPrijs, toonRichtprijs, verstuur };
+  const foto = document.getElementById('meterkastFoto');
+  const wis = document.getElementById('wisFoto');
+  foto?.addEventListener('change', () => { wis.hidden = !foto.files.length; });
+  wis?.addEventListener('click', () => {
+    foto.value = '';
+    wis.hidden = true;
+  });
+
+  async function verstuur(payload) {
+    const planning = document.querySelector('input[name="planning"]:checked')?.value;
+    if (planning) payload.details = { ...payload.details, planning };
+    if (foto?.files[0]) {
+      try {
+        payload.fotos = { meterkast: await preparePhoto(foto.files[0]) };
+      } catch {
+        throw new Error('foto');
+      }
+    }
+    const result = await sendOffer(payload);
+    const tip = document.querySelector('#formSuccess .foto-tip');
+    if (tip && payload.fotos?.meterkast) tip.hidden = true;
+    return result;
+  }
+
+  function foutmelding(error) {
+    if (error.message === 'foto' || error.errors?.['fotos.meterkast']) {
+      return 'De foto kon niet worden verwerkt. Kies een andere foto of verwijder deze.';
+    }
+    if (error.status === 422) return 'Controleer je gegevens, waaronder je e-mailadres.';
+    return 'Aanvraag niet bevestigd. Probeer het opnieuw of mail info@energx.nl.';
+  }
+
+  window.EnergxOfferte = { foutmelding, euro, laadpaalPrijs, toonRichtprijs, verstuur, preparePhoto };
 })();

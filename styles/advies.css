@@ -50,3 +50,10 @@
 
 /* Bedankscherm zo hoog als zijn eigen inhoud, niet als de langste stap */
 #formSuccess { align-self: flex-start; }
+
+.meterkast-keuze { margin-bottom: 20px; text-align: left; color: var(--white); }
+.meterkast-keuze input { display: block; width: 100%; max-width: 100%; font: inherit; margin: 8px 0; }
+.meterkast-keuze input::file-selector-button, .meterkast-keuze button {
+  border: none; border-radius: var(--radius-sm); padding: 10px 12px; cursor: pointer;
+  font: inherit; background: var(--green-50); color: var(--green-800);
+}
