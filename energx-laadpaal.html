@@ -2242,8 +2242,8 @@
   </div>
 </footer>
 
+<script src="/offerte-dev.js"></script>
 <script>
-  const ENERGX_API_KEY = 'enx_3DjUEEFdCM3npHcypOfqSHeO5w2nOp77kO9JIhs5'; // CRM → API-sleutels
 
   // Auto-scroll carousel
   const carousel = document.getElementById('fotoCarousel');
@@ -2414,6 +2414,7 @@
   }
 
   async function submitForm() {
+    if (document.querySelector('.form-submit').disabled) return;
     const errMsg = document.getElementById('formErrorMsg');
     errMsg.textContent = '';
 
@@ -2481,24 +2482,10 @@
     };
 
     try {
-      const resp = await fetch('https://crm.energx.nl/api/v1/offer', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Api-Key': ENERGX_API_KEY },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await resp.json();
-
-      if (resp.ok) {
-        goToSlide(4);
-        const fill = document.getElementById('wizardProgressFill');
-        if (fill) fill.style.width = '100%';
-      } else {
-        const msgs = data.errors ? Object.values(data.errors).flat().join(' ') : (data.message || 'Er is iets misgegaan.');
-        document.getElementById('formErrorMsg').textContent = msgs;
-        btn.textContent = origText;
-        btn.disabled = false;
-      }
+      await sendOffer(payload);
+      goToSlide(4);
+      const fill = document.getElementById('wizardProgressFill');
+      if (fill) fill.style.width = '100%';
     } catch (err) {
       document.getElementById('formErrorMsg').textContent = 'Verbindingsfout. Probeer het opnieuw of mail info@energx.nl';
       btn.textContent = origText;

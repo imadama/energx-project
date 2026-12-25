@@ -1737,8 +1737,8 @@
   </div>
 </footer>
 
+<script src="/offerte-dev.js"></script>
 <script>
-  const ENERGX_API_KEY = 'enx_3DjUEEFdCM3npHcypOfqSHeO5w2nOp77kO9JIhs5'; // CRM → API-sleutels
 
   // ── HAMBURGER ──
   function toggleMenu() {
@@ -1802,6 +1802,7 @@
 
   // ── SUBMIT ──
   async function submitForm() {
+    if (document.querySelector('.form-submit').disabled) return;
     const errMsg = document.getElementById('formErrorMsg');
     errMsg.textContent = '';
 
@@ -1850,16 +1851,8 @@
     };
 
     try {
-      const resp = await fetch('https://crm.energx.nl/api/v1/offer', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Api-Key': ENERGX_API_KEY },
-        body:    JSON.stringify(payload),
-      });
-      if (resp.ok) {
-        goToSlide(5);
-      } else {
-        throw new Error('API error');
-      }
+      await sendOffer(payload);
+      goToSlide(5);
     } catch {
       btn.textContent = origText;
       btn.disabled = false;

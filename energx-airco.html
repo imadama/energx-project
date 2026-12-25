@@ -1068,8 +1068,8 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="/offerte-dev.js"></script>
 <script>
-  const ENERGX_API_KEY = 'enx_3DjUEEFdCM3npHcypOfqSHeO5w2nOp77kO9JIhs5';
 
   /* ── THUMBNAIL SWITCHER ── */
   function setMainImg(src, thumbEl) {
@@ -1122,6 +1122,7 @@
   }
 
   async function submitForm() {
+    if (document.querySelector('.form-submit').disabled) return;
     const voornaam = document.getElementById('fVoornaam').value.trim();
     const achternaam = document.getElementById('fAchternaam').value.trim();
     const email = document.getElementById('fEmail').value.trim();
@@ -1166,17 +1167,9 @@
     };
 
     try {
-      const resp = await fetch('https://crm.energx.nl/api/v1/offer', {
-        method:  'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Api-Key': ENERGX_API_KEY },
-        body:    JSON.stringify(payload),
-      });
-      if (resp.ok) {
-        document.querySelectorAll('.form-step-item').forEach(el => el.classList.add('done'));
-        goToSlide(3);
-      } else {
-        throw new Error('API error');
-      }
+      await sendOffer(payload);
+      document.querySelectorAll('.form-step-item').forEach(el => el.classList.add('done'));
+      goToSlide(3);
     } catch {
       btn.textContent = origText;
       btn.disabled = false;
