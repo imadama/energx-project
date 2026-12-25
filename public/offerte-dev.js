@@ -13,7 +13,10 @@ async function sendOffer(payload) {
   });
   const result = await response.json();
   if (response.status !== 201 || !result.offerteId || !result.offerteNummer) {
-    throw new Error('Het CRM heeft de aanvraag niet bevestigd. Controleer je gegevens.');
+    const error = new Error('Het CRM heeft de aanvraag niet bevestigd. Controleer je gegevens.');
+    error.status = response.status;
+    error.errors = result.errors;
+    throw error;
   }
   return result;
 }

@@ -60,7 +60,7 @@
         {
           "@type": "Question",
           "name": "Is er subsidie voor een airco?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Voor een standaard airco is er momenteel geen directe subsidie. Wel kan een aircosysteem dat ook gebruikt wordt als primaire verwarming (warmtepompfunctie) in aanmerking komen voor de ISDE-subsidie. Vraag ons naar de mogelijkheden." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Nee. Je krijgt geen ISDE-subsidie voor een airco, ook niet als je er mee verwarmt. Een warmtepomp op je cv kan wel in aanmerking komen." }
         },
         {
           "@type": "Question",
@@ -282,7 +282,7 @@
   .progress-fill { height: 100%; background: linear-gradient(90deg, var(--green-600), var(--green-400)); transition: width 0.4s ease; }
   .form-slides { display: flex; flex-direction: row; transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1); will-change: transform; }
   .form-section { min-width: 100%; width: 100%; flex-shrink: 0; box-sizing: border-box; padding: 32px; padding-bottom: 36px; }
-  .form-success { display: none; padding: 40px; text-align: center; }
+  .form-success { padding: 40px; text-align: center; }
   .form-section-title { font-family: var(--font-display); font-size: 22px; color: var(--white); margin-bottom: 6px; }
   .form-section-sub { font-size: 14px; color: rgba(255,255,255,0.72); margin-bottom: 28px; font-weight: 300; }
   .choice-group { margin-bottom: 22px; }
@@ -393,6 +393,7 @@
     .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
   }
 </style>
+<link rel="stylesheet" href="/styles/advies.css">
 </head>
 <body>
 
@@ -693,7 +694,13 @@
             <div class="form-section-title">Bijna klaar</div>
             <div class="form-section-sub">Vul je gegevens in zodat we je persoonlijk kunnen bereiken.</div>
 
-            <div class="form-row" style="margin-bottom:14px;">
+            <div class="richtprijs" id="richtprijs" aria-live="polite" hidden>
+        <div class="richtprijs-label">Jouw richtprijs</div>
+        <div class="richtprijs-bedrag"></div>
+        <div class="richtprijs-uitleg"></div>
+      </div>
+
+      <div class="form-row" style="margin-bottom:14px;">
               <div class="form-group" style="margin:0;">
                 <label class="form-label">Voornaam</label>
                 <input type="text" class="form-input" id="fVoornaam" placeholder="Jan">
@@ -725,7 +732,17 @@
               <input type="email" class="form-input" id="fEmail" placeholder="jan@email.nl">
             </div>
 
-            <div class="form-group" style="margin-top:8px;">
+            <fieldset class="planning">
+        <legend class="form-label">Wanneer wil je het regelen?</legend>
+        <div class="planning-opties">
+          <label><input type="radio" name="planning" value="zo_snel_mogelijk"><span>Zo snel mogelijk</span></label>
+          <label><input type="radio" name="planning" value="binnen_3_maanden"><span>Binnen 3 maanden</span></label>
+          <label><input type="radio" name="planning" value="later_dit_jaar"><span>Later</span></label>
+          <label><input type="radio" name="planning" value="orienteren"><span>Ik kijk nog rond</span></label>
+        </div>
+      </fieldset>
+
+      <div class="form-group" style="margin-top:8px;">
               <label class="form-label" style="font-size:11px; margin-bottom:12px;">Hoe nemen wij het liefst contact op?</label>
               <div class="contact-choice-cards">
                 <div class="contact-card" data-type="whatsapp" onclick="selectContact('whatsapp')">
@@ -783,6 +800,11 @@
             </div>
             <div class="success-title">Aanvraag ontvangen!</div>
             <p class="success-sub">We nemen zo snel mogelijk contact met je op met een offerte op maat.<br>Gemiddeld binnen 1 werkdag.</p>
+      <div class="foto-tip">
+        <strong>Heb je een foto van je meterkast?</strong>
+        Open het deurtje en maak een foto waarop alle schakelaars te zien zijn. Dan ziet de installateur vooraf of er nog ruimte is.
+        <br><a href="mailto:info@energx.nl?subject=Foto%20meterkast%20voor%20mijn%20aanvraag%20airco&amp;body=Mijn%20naam%20en%20postcode%3A%20">Mail je foto</a>
+      </div>
           </div>
 
         </div><!-- /form-slides -->
@@ -941,6 +963,52 @@
   </div>
 </section>
 
+<!-- WANNEER PAST HET WEL, EN WANNEER NIET -->
+<section class="past-sectie" id="past-het">
+  <div class="advies-inner">
+    <div class="advies-kop">
+      <h2 class="section-title" style="color:var(--green-900);">Past een airco bij jou?</h2>
+      <p>Een vaste airco koelt goed en kan ook verwarmen. Toch is hij niet in elk huis de beste keuze.</p>
+    </div>
+    <div class="advies-grid">
+      <div class="advies-kaart">
+        <div class="advies-label">Past goed</div>
+        <h3>Eén of een paar warme kamers</h3>
+        <p>Je slaapkamer, zolder of werkkamer wordt te warm. Er is buiten een goede plek voor de buitenunit. In het voor- en najaar kun je er ook een kamer mee verwarmen.</p>
+      </div>
+      <div class="advies-kaart advies-kaart--let-op">
+        <div class="advies-label">Let hierop</div>
+        <h3>Buren, VvE en geluid</h3>
+        <p>De buitenunit maakt geluid. Denk aan de afstand tot de buren. Woon je in een appartement, dan heb je meestal toestemming van de VvE nodig. Bij een monument vraag je het eerst aan de gemeente.</p>
+      </div>
+      <div class="advies-kaart advies-kaart--niet">
+        <div class="advies-label">Beter van niet</div>
+        <h3>Huurhuis of heel huis verwarmen</h3>
+        <p>Huur je en heb je geen toestemming van de verhuurder? Begin er dan niet aan. Wil je je hele huis zonder gas verwarmen, dan past een warmtepomp op je cv meestal beter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSIDIE EN GESPREID BETALEN -->
+<section class="geld-sectie" id="subsidie">
+  <div class="advies-kop">
+    <h2 class="section-title" style="color:var(--green-900);">Subsidie en<br>gespreid betalen</h2>
+    <p>Kort en eerlijk: op een airco krijg je geen subsidie.</p>
+  </div>
+  <div class="geld-grid">
+    <div class="geld-kaart">
+      <h3>Geen ISDE-subsidie</h3>
+      <p>De overheid geeft geen subsidie voor een airco, ook niet als je er mee verwarmt. Een warmtepomp op je cv kan wel in aanmerking komen.</p><p style="margin-top:0.6rem;"><a href="https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/veelgestelde-vragen" target="_blank" rel="noopener">Lees het antwoord van de RVO</a></p>
+    </div>
+    <div class="geld-kaart">
+      <h3>Gespreid betalen</h3>
+      <p>Het Warmtefonds noemt de airco niet als mogelijkheid voor een lening. Reken er dus niet op.</p><p style="margin-top:0.6rem;"><a href="https://www.warmtefonds.nl/particulieren" target="_blank" rel="noopener">Bekijk de voorwaarden bij het Warmtefonds</a></p>
+    </div>
+  </div>
+  <p class="geld-voetnoot">Gecontroleerd in december 2026. Regels en bedragen kunnen veranderen, kijk daarom altijd op de site van de overheid.</p>
+</section>
+
 <!-- WAAROM ENERGX -->
 <section style="background:var(--gray-100); padding:72px 6vw;">
   <div class="container">
@@ -1005,7 +1073,7 @@
       </details>
       <details style="background:var(--white); border-bottom:1px solid var(--gray-200);">
         <summary style="padding:1.25rem 1.5rem; font-weight:500; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; font-size:16px; color:var(--night);">Is er subsidie voor een airco?<span style="color:var(--green-400); font-size:20px; flex-shrink:0;">+</span></summary>
-        <p style="padding:0 1.5rem 1.25rem; color:var(--gray-600); line-height:1.75; font-size:15px;">Voor een standaard koeling-airco is er momenteel geen directe subsidie. Wel kun je als particulier de BTW (21%) terugvragen via de KOR-regeling als je ook zonnepanelen hebt. Vraag ons naar de mogelijkheden voor jouw situatie — we denken graag mee.</p>
+        <p style="padding:0 1.5rem 1.25rem; color:var(--gray-600); line-height:1.75; font-size:15px;">Nee. Je krijgt geen ISDE-subsidie voor een airco, ook niet als je er mee verwarmt. Een warmtepomp op je cv kan wel in aanmerking komen.</p>
       </details>
       <details style="background:var(--white);">
         <summary style="padding:1.25rem 1.5rem; font-weight:500; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; font-size:16px; color:var(--night);">Heb ik een vergunning nodig voor een airco?<span style="color:var(--green-400); font-size:20px; flex-shrink:0;">+</span></summary>
@@ -1069,6 +1137,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="/offerte-dev.js"></script>
+<script src="/energx-offerte.js"></script>
 <script>
 
   /* ── THUMBNAIL SWITCHER ── */
@@ -1083,8 +1152,18 @@
   const FORM_SLIDE_PCTS = [33, 66, 100, 100];
   let currentSlide = 0;
 
+  function toonAircoPrijs() {
+    const eenRuimte = getSelected('qRuimtes') === '1 ruimte';
+    EnergxOfferte.toonRichtprijs(
+      eenRuimte ? 'vanaf €2.200' : 'Rekenen we voor je uit',
+      (eenRuimte ? 'Voor één ruimte met installatie, inclusief btw.' : 'Bij meer ruimtes hangt de prijs af van het aantal binnenunits en de leidingen.')
+        + ' Dit is nog geen offerte. De installateur doet een laatste check, daardoor kan de prijs nog veranderen.'
+    );
+  }
+
   function goToSlide(index) {
     currentSlide = index;
+    if (index === 2) toonAircoPrijs();
     const track = document.getElementById('formSlides');
     const card = document.querySelector('.form-card');
     track.style.transform = `translateX(-${index * 100}%)`;
@@ -1167,7 +1246,7 @@
     };
 
     try {
-      await sendOffer(payload);
+      await EnergxOfferte.verstuur(payload);
       document.querySelectorAll('.form-step-item').forEach(el => el.classList.add('done'));
       goToSlide(3);
     } catch {

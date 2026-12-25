@@ -34,7 +34,7 @@
   },
   "areaServed": { "@type": "Country", "name": "Nederland" },
   "serviceType": "Laadpaal installatie",
-  "priceRange": "€800 - €1.400",
+  "priceRange": "€970 - €1.810",
   "areaServed": [
     { "@type": "AdministrativeArea", "name": "Zuid-Holland" },
     { "@type": "AdministrativeArea", "name": "Utrecht" },
@@ -1582,6 +1582,7 @@
     .vraag-blok .choice-cards.horizontal { grid-template-columns: 1fr; }
   }
 </style>
+<link rel="stylesheet" href="/styles/advies.css">
 </head>
 <body>
 
@@ -1651,13 +1652,13 @@
       <p class="wizard-subhead">Beantwoord 4 vragen — wij adviseren de beste laadpaal voor jou.</p>
 
       <div class="vraag-blok">
-        <span class="vraag-label">Wil jij geld verdienen met je laadpaal? <span class="q-hint">(stroom terugleveren)</span></span>
+        <span class="vraag-label">Wil jij geld verdienen met je laadpaal? <span class="q-hint">(vergoeding voor geladen stroom)</span></span>
         <div class="choice-cards horizontal" id="q1">
           <div class="choice-card" data-value="ja" onclick="selectChoice(this, 'q1', false)">
             <div class="cc-icon"></div>
             <div class="cc-body">
               <div class="cc-title">Ja, interessant</div>
-              <div class="cc-sub">Stroom terugleveren (ERE)</div>
+              <div class="cc-sub">Via ERE-certificaten</div>
             </div>
           </div>
           <div class="choice-card" data-value="nee" onclick="selectChoice(this, 'q1', false)">
@@ -1900,6 +1901,12 @@
       <h2 class="wizard-heading">Bijna klaar</h2>
       <p class="wizard-subhead">Vul je gegevens in zodat we je persoonlijk kunnen bereiken.</p>
 
+      <div class="richtprijs" id="richtprijs" aria-live="polite" hidden>
+        <div class="richtprijs-label">Jouw richtprijs</div>
+        <div class="richtprijs-bedrag"></div>
+        <div class="richtprijs-uitleg"></div>
+      </div>
+
       <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
         <div class="form-group">
           <label class="form-label">Voornaam</label>
@@ -1931,6 +1938,16 @@
         <label class="form-label">E-mailadres</label>
         <input type="email" class="form-input" id="inputEmail" placeholder="jan@email.nl">
       </div>
+
+      <fieldset class="planning">
+        <legend class="form-label">Wanneer wil je het regelen?</legend>
+        <div class="planning-opties">
+          <label><input type="radio" name="planning" value="zo_snel_mogelijk"><span>Zo snel mogelijk</span></label>
+          <label><input type="radio" name="planning" value="binnen_3_maanden"><span>Binnen 3 maanden</span></label>
+          <label><input type="radio" name="planning" value="later_dit_jaar"><span>Later</span></label>
+          <label><input type="radio" name="planning" value="orienteren"><span>Ik kijk nog rond</span></label>
+        </div>
+      </fieldset>
 
       <div class="form-group" style="margin-top:8px;">
         <label class="form-label" style="font-size:11px;margin-bottom:12px;">Hoe nemen wij het liefst contact op?</label>
@@ -1987,6 +2004,11 @@
       </div>
       <div class="success-title">Aanvraag ontvangen!</div>
       <p class="success-sub">Je offerte is onderweg naar je mailbox.<br>Binnen enkele minuten ontvang je een persoonlijk voorstel.</p>
+      <div class="foto-tip">
+        <strong>Heb je een foto van je meterkast?</strong>
+        Open het deurtje en maak een foto waarop alle schakelaars te zien zijn. Dan ziet de installateur vooraf of er nog ruimte is.
+        <br><a href="mailto:info@energx.nl?subject=Foto%20meterkast%20voor%20mijn%20aanvraag%20laadpaal&amp;body=Mijn%20naam%20en%20postcode%3A%20">Mail je foto</a>
+      </div>
     </div>
 
     </div><!-- /wizard-slides -->
@@ -2041,9 +2063,9 @@
             <path d="M10 10h2.5a1 1 0 110 2H10v-2zM10 8v6" stroke="#2DBD6E" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="reden-stat">€150<span style="font-size:24px">/jr</span></div>
+        <div class="reden-stat">ERE</div>
         <div class="reden-titel">Geld verdienen via ERE-certificaten</div>
-        <div class="reden-tekst">Bepaalde laadpalen leveren stroom terug aan het energienet. Via ERE-certificaten ontvang jij daar een vergoeding voor — passief inkomen van je eigen oprit.</div>
+        <div class="reden-tekst">Sinds 2026 kun je een vergoeding krijgen voor de stroom die je thuis in je auto laadt. Daarvoor heb je een laadpaal met een goedgekeurde meter nodig. Je hoeft geen stroom terug te leveren.</div>
       </div>
 
       <!-- 4: Eigen zonnestroom -->
@@ -2067,15 +2089,15 @@
 <section style="background:var(--white); padding: 72px 2rem;">
   <div style="max-width:var(--max); margin:0 auto;">
     <h2 class="section-title" style="color:var(--green-900); text-align:center; margin-bottom:1rem;">Wat kost een laadpaal<br>installeren thuis?</h2>
-    <p style="text-align:center; color:var(--gray-600); font-size:17px; max-width:640px; margin:0 auto 2.5rem; line-height:1.75;">De kosten voor een laadpaal installeren thuis liggen in 2026 gemiddeld tussen <strong>€800 en €1.400 all-in</strong> — laadpaal én installatie inbegrepen. De eindprijs hangt af van de afstand tussen de meterkast en de laadlocatie, of er graafwerk nodig is, en welk merk je kiest.</p>
+    <p style="text-align:center; color:var(--gray-600); font-size:17px; max-width:640px; margin:0 auto 2.5rem; line-height:1.75;">De kosten voor een laadpaal installeren thuis liggen in 2026 gemiddeld tussen <strong>€970 en €1.810 inclusief btw</strong> — laadpaal én installatie inbegrepen. De eindprijs hangt af van de afstand tussen de meterkast en de laadlocatie, of er graafwerk nodig is, en welk merk je kiest.</p>
     <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem; margin-bottom:2rem;">
       <div style="background:var(--gray-100); border-radius:var(--radius); padding:1.5rem; text-align:center;">
-        <div style="font-family:var(--font-display); font-size:28px; color:var(--green-800); margin-bottom:0.4rem;">€800 – €950</div>
+        <div style="font-family:var(--font-display); font-size:28px; color:var(--green-800); margin-bottom:0.4rem;">€970 – €1.630</div>
         <div style="font-weight:500; color:var(--night); margin-bottom:0.3rem;">Ratio laadpaal</div>
         <div style="font-size:14px; color:var(--gray-600);">Slim & betaalbaar, inclusief installatie</div>
       </div>
       <div style="background:var(--green-50); border-radius:var(--radius); padding:1.5rem; text-align:center; border:2px solid var(--green-400);">
-        <div style="font-family:var(--font-display); font-size:28px; color:var(--green-800); margin-bottom:0.4rem;">€1.100 – €1.400</div>
+        <div style="font-family:var(--font-display); font-size:28px; color:var(--green-800); margin-bottom:0.4rem;">€1.210 – €1.810</div>
         <div style="font-weight:500; color:var(--night); margin-bottom:0.3rem;">Zaptec of Alfen</div>
         <div style="font-size:14px; color:var(--gray-600);">Premium, V2G ready & slim laden</div>
       </div>
@@ -2089,7 +2111,51 @@
   </div>
 </section>
 
-<!-- WIZARD -->
+<!-- SUBSIDIE EN GESPREID BETALEN -->
+<section class="geld-sectie" id="subsidie">
+  <div class="advies-kop">
+    <h2 class="section-title" style="color:var(--green-900);">Subsidie, vergoeding<br>en gespreid betalen</h2>
+    <p>Wat kun je terugkrijgen, en wat niet? Zo zit het voor een laadpaal thuis.</p>
+  </div>
+  <div class="geld-grid">
+    <div class="geld-kaart">
+      <h3>Vergoeding voor thuis laden</h3>
+      <p>Er is een vergoeding voor de stroom die je thuis in je auto laadt. Dat loopt via ERE-certificaten. Je laadpaal heeft daarvoor een MID-meter nodig en je meldt je aan bij een bedrijf dat de certificaten voor je verkoopt.</p><p style="margin-top:0.6rem;">Bij 3.000 kWh per jaar en een prijs van €0,10 per kWh is dat ongeveer €300 per jaar, min de kosten van dat bedrijf. De prijs verandert steeds.</p><p style="margin-top:0.6rem;"><a href="https://www.rijksoverheid.nl/onderwerpen/energie-thuis/vraag-en-antwoord/kan-ik-geld-verdienen-met-mijn-eigen-laadpaal" target="_blank" rel="noopener">Lees de uitleg van de Rijksoverheid</a></p>
+    </div>
+    <div class="geld-kaart">
+      <h3>Gespreid betalen</h3>
+      <p>Het Warmtefonds leent geld uit voor energiebesparing in je huis, maar noemt de laadpaal niet als mogelijkheid. Reken er dus niet op.</p><p style="margin-top:0.6rem;">Laat je meer doen, zoals een warmtepomp of thuisbatterij? Daarvoor kan een lening soms wel.</p><p style="margin-top:0.6rem;"><a href="https://www.warmtefonds.nl/particulieren" target="_blank" rel="noopener">Bekijk de voorwaarden bij het Warmtefonds</a></p>
+    </div>
+  </div>
+  <p class="geld-voetnoot">Gecontroleerd in december 2026. Regels en bedragen kunnen veranderen, kijk daarom altijd op de site van de overheid.</p>
+</section>
+
+<!-- WANNEER PAST HET WEL, EN WANNEER NIET -->
+<section class="past-sectie" id="past-het">
+  <div class="advies-inner">
+    <div class="advies-kop">
+      <h2 class="section-title" style="color:var(--green-900);">Past een laadpaal bij jou?</h2>
+      <p>Een laadpaal is niet voor iedereen de beste keuze. Kijk eerst welke situatie op jou lijkt.</p>
+    </div>
+    <div class="advies-grid">
+      <div class="advies-kaart">
+        <div class="advies-label">Past goed</div>
+        <h3>Je parkeert op eigen terrein</h3>
+        <p>Je hebt een oprit, garage of eigen parkeerplek en laadt vooral thuis. Heb je ook zonnepanelen, dan laad je overdag met je eigen stroom.</p>
+      </div>
+      <div class="advies-kaart advies-kaart--let-op">
+        <div class="advies-label">Let hierop</div>
+        <h3>Volle meterkast of lange kabel</h3>
+        <p>Is er geen plek meer in je meterkast, of staat de auto ver van huis? Dan kan het vaak nog steeds, maar komt er werk bij. Bij een appartement heb je meestal ook de VvE nodig.</p>
+      </div>
+      <div class="advies-kaart advies-kaart--niet">
+        <div class="advies-label">Beter van niet</div>
+        <h3>Je parkeert op straat</h3>
+        <p>Zonder eigen parkeerplek heb je weinig aan een eigen laadpaal. Een kabel over de stoep mag in veel gemeenten niet, of alleen met regels. Vraag je gemeente naar een openbare laadpaal in de buurt.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- MERKEN -->
 <section class="merken">
@@ -2152,7 +2218,7 @@
           <div class="merk-voor">Ideaal als je...</div>
           <div class="merk-specs">
             <div class="merk-spec"><div class="spec-dot"></div>Zakelijk wil laden en kosten wil verrekenen</div>
-            <div class="merk-spec"><div class="spec-dot"></div>Geld wil verdienen via energieteruglevering (ERE)</div>
+            <div class="merk-spec"><div class="spec-dot"></div>Een vergoeding wil voor thuis geladen stroom (ERE)</div>
             <div class="merk-spec"><div class="spec-dot"></div>Een Nederlands merk met lokale support prefereert</div>
             <div class="merk-spec"><div class="spec-dot"></div>Betrouwbaarheid en lange levensduur belangrijk vindt</div>
             <div class="merk-spec"><div class="spec-dot"></div>Tot 22 kW laadvermogen nodig hebt</div>
@@ -2243,6 +2309,7 @@
 </footer>
 
 <script src="/offerte-dev.js"></script>
+<script src="/energx-offerte.js"></script>
 <script>
 
   // Auto-scroll carousel
@@ -2360,8 +2427,36 @@
   const SLIDE_PCTS = [8, 40, 65, 85, 100];
   let currentSlide = 0;
 
+  // Installatiesituatie zoals het CRM hem verwacht, voor de richtprijs en de aanvraag
+  function leesInstallatie() {
+    const situatieMap = { 'direct': 'meterkast', 'kruip-gevel': 'kruipruimte', 'kruip-graaf': 'graafwerk' };
+    const gekozen = document.querySelector('#qSituatie .sit-card.selected');
+    const situatie = situatieMap[gekozen ? gekozen.dataset.value : 'direct'];
+    const details = { situatie, model: gekozenProductId || 'go' };
+    const meters = id => parseInt(document.getElementById(id).value, 10);
+    if (situatie === 'kruipruimte' && meters('afstandGevel') >= 0) details.meters_kabel = meters('afstandGevel');
+    if (situatie === 'graafwerk' && meters('afstandGraaf') >= 0) details.meters_kabel = meters('afstandGraaf');
+    if (situatie === 'graafwerk' && meters('meterGraaf') >= 0) details.graawerk_meters = meters('meterGraaf');
+    return details;
+  }
+
+  function toonLaadpaalPrijs() {
+    const d = leesInstallatie();
+    const paal = LAADPALEN.find(p => p.id === d.model).name;
+    const aannames = {
+      meterkast: 'op een plek direct bij de meterkast',
+      kruipruimte: `met ${d.meters_kabel ?? 'maximaal 10'} meter kabel via de kruipruimte`,
+      graafwerk: `met ${d.meters_kabel ?? 'maximaal 10'} meter kabel en ${d.graawerk_meters ?? 'maximaal 5'} meter graafwerk`,
+    };
+    EnergxOfferte.toonRichtprijs(
+      'ongeveer ' + EnergxOfferte.euro(EnergxOfferte.laadpaalPrijs(d)),
+      `Voor de ${paal} met installatie, ${aannames[d.situatie]}, inclusief btw. Dit is nog geen offerte. De installateur doet een laatste check, daardoor kan de prijs nog veranderen.`
+    );
+  }
+
   function goToSlide(index) {
     currentSlide = index;
+    if (index === 3) toonLaadpaalPrijs();
     const track = document.getElementById('wizardSlides');
     const inner = track.parentElement;
     track.style.transform = `translateX(-${index * 100}%)`;
@@ -2427,18 +2522,12 @@
       return;
     }
 
-    // Lees situatie
-    const situatieEl = document.querySelector('#qSituatie .sit-card.selected');
-    const situatieRaw = situatieEl ? situatieEl.dataset.value : null;
-
-    // Mapping wizard → API waarden
-    const situatieMap = { 'direct': 'meterkast', 'kruip-gevel': 'kruipruimte', 'kruip-graaf': 'graafwerk' };
-    const situatie = situatieMap[situatieRaw] || 'meterkast';
+    const details = leesInstallatie();
+    const situatie = details.situatie;
 
     // Template kiezen op basis van gekozen product + situatie
     const situatieShort = situatie === 'meterkast' ? 'direct' : 'kruip';
-    const productIdForTemplate = gekozenProductId || 'go';
-    const templateId = `${productIdForTemplate}-${situatieShort}`;
+    const templateId = `${details.model}-${situatieShort}`;
 
     // Contactvoorkeur
     const selectedCard = document.querySelector('.contact-card.selected');
@@ -2451,15 +2540,6 @@
     const huisnummer = document.getElementById('inputHuisnummer').value.trim();
     const phone = document.getElementById('inputTelefoon').value.trim() || undefined;
     const email = document.getElementById('inputEmail').value.trim();
-
-    // Details velden
-    const details = { situatie, model: productIdForTemplate };
-    const afstandGevel = document.getElementById('afstandGevel').value;
-    const afstandGraaf = document.getElementById('afstandGraaf').value;
-    const meterGraaf = document.getElementById('meterGraaf').value;
-    if (situatie === 'kruipruimte' && afstandGevel) details.meters_kabel = parseInt(afstandGevel, 10);
-    if (situatie === 'graafwerk' && afstandGraaf) details.meters_kabel = parseInt(afstandGraaf, 10);
-    if (situatie === 'graafwerk' && meterGraaf) details.graawerk_meters = parseInt(meterGraaf, 10);
 
     // Submit knop tonen als loading
     const btn = document.querySelector('#wizardStep3 .form-submit');
@@ -2482,7 +2562,7 @@
     };
 
     try {
-      await sendOffer(payload);
+      await EnergxOfferte.verstuur(payload);
       goToSlide(4);
       const fill = document.getElementById('wizardProgressFill');
       if (fill) fill.style.width = '100%';
