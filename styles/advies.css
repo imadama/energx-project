@@ -57,3 +57,46 @@
   border: none; border-radius: var(--radius-sm); padding: 10px 12px; cursor: pointer;
   font: inherit; background: var(--green-50); color: var(--green-800);
 }
+
+/* ── Pakketten Basis, Plus en Premium ── */
+.pakket-sectie { background: var(--green-50); padding: 72px 2rem; }
+.pakket-sectie .advies-kop { margin-bottom: 1.5rem; }
+.pakket-fase { border: 0; padding: 0; margin: 0 auto 2rem; min-width: 0; display: flex; justify-content: center; flex-wrap: wrap; }
+.pakket-fase legend { width: 100%; text-align: center; font-size: 14px; color: var(--gray-600); margin-bottom: 10px; padding: 0; }
+.pakket-fase label { position: relative; cursor: pointer; background: var(--gray-200); padding: 5px 2px; }
+.pakket-fase label:first-of-type { border-radius: 100px 0 0 100px; padding-left: 5px; }
+.pakket-fase label:last-of-type { border-radius: 0 100px 100px 0; padding-right: 5px; }
+.pakket-fase input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pakket-fase span { display: block; padding: 10px 20px; border-radius: 100px; font-size: 15px; font-weight: 500; color: var(--night); white-space: nowrap; }
+.pakket-fase input:checked + span { background: var(--green-800); color: var(--white); }
+.pakket-fase input:focus-visible + span { outline: 3px solid var(--green-400); outline-offset: 1px; }
+
+.pakket-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.pakket-kaart { display: flex; flex-direction: column; background: var(--white); border: 2px solid transparent; border-radius: var(--radius); padding: 1.75rem; }
+.pakket-kaart--midden { border-color: var(--green-400); }
+.pakket-kop { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 30px; }
+.pakket-kop h3 { font-size: 20px; font-weight: 600; color: var(--green-800); }
+.pakket-badge { background: var(--green-100); color: var(--green-800); font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 100px; white-space: nowrap; }
+.pakket-tekst { font-size: 15px; line-height: 1.6; color: var(--gray-600); margin: 6px 0 1.25rem; min-height: 3.2em; }
+.pakket-prijs { font-family: var(--font-display); font-size: 36px; line-height: 1.15; color: var(--green-800); min-height: 1.15em; }
+.pakket-wat { font-size: 14px; color: var(--gray-600); padding: 4px 0 1.25rem; border-bottom: 1px solid var(--gray-200); }
+.pakket-kaart ul { list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; flex: 1; }
+.pakket-kaart li { position: relative; padding: 5px 0 5px 26px; font-size: 15px; line-height: 1.5; color: var(--night); }
+.pakket-kaart li::before { content: '✓'; position: absolute; left: 0; font-weight: 700; color: var(--green-600); }
+.pakket-kaart li.pakket-niet { color: var(--gray-600); }
+.pakket-kaart li.pakket-niet::before { content: '–'; color: var(--gray-600); }
+.pakket-knop { width: 100%; min-height: 50px; border: 2px solid var(--green-800); border-radius: 100px; background: transparent; color: var(--green-800); font-family: var(--font-body); font-size: 15px; font-weight: 600; cursor: pointer; }
+.pakket-knop:hover, .pakket-kaart--midden .pakket-knop { background: var(--green-800); color: var(--white); }
+.pakket-knop:focus-visible, .pakket-link:focus-visible { outline: 3px solid var(--green-400); outline-offset: 2px; }
+.pakket-link { border: 0; background: none; padding: 0; font: inherit; color: var(--green-800); text-decoration: underline; cursor: pointer; }
+.pakket-gekozen { color: var(--white); font-size: 15px; font-weight: 500; text-align: left; margin-bottom: 20px; }
+.pakket-gekozen[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .pakket-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+  .pakket-tekst { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .pakket-sectie { padding: 56px 5vw; }
+  .pakket-fase span { padding: 10px 14px; }
+}

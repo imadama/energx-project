@@ -33,7 +33,7 @@
     "url": "https://energx.nl"
   },
   "serviceType": "Thuisbatterij installatie",
-  "priceRange": "€5.700 - €8.150",
+  "priceRange": "€5.700 - €9.650",
   "areaServed": [
     { "@type": "AdministrativeArea", "name": "Zuid-Holland" },
     { "@type": "AdministrativeArea", "name": "Utrecht" },
@@ -1270,8 +1270,8 @@
     <p class="hero-sub">
       Een thuisbatterij maakt je écht onafhankelijk. Sla overdag opgewekte zonne-energie op en gebruik die 's avonds. Energx regelt advies, offerte en installatie via gecertificeerde lokale installateurs.
     </p>
-    <a href="#wizard-sectie" class="btn-hero-cta">
-      Bereken jouw advies
+    <a href="#pakketten" class="btn-hero-cta">
+      Bekijk de pakketten
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3l6 6-6 6M3 9h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
     <div class="hero-merken">
@@ -1281,12 +1281,75 @@
   </div>
 </div>
 
+<!-- PAKKETTEN -->
+<section class="pakket-sectie" id="pakketten">
+  <div class="advies-inner">
+    <div class="advies-kop">
+      <h2 class="section-title" style="color:var(--green-900);">Kies het pakket dat bij je past</h2>
+      <p>Prijzen inclusief btw en installatie in huis.</p>
+    </div>
+    <fieldset class="pakket-fase">
+      <legend>Welke stroomaansluiting heb je?</legend>
+      <label><input type="radio" name="pakketFase" value="1-fase" checked><span>1-fase</span></label>
+      <label><input type="radio" name="pakketFase" value="3-fase"><span>3-fase</span></label>
+      <label><input type="radio" name="pakketFase" value="weet-niet"><span>Weet ik niet</span></label>
+    </fieldset>
+    <div class="pakket-grid">
+      <div class="pakket-kaart" data-pakket="basis">
+        <div class="pakket-kop"><h3>Basis</h3></div>
+        <p class="pakket-tekst">Bewaar je zonnestroom voor de avond en nacht.</p>
+        <div class="pakket-prijs" aria-live="polite">€5.700</div>
+        <div class="pakket-wat">Alpha ESS, 9,3 kWh</div>
+        <ul>
+          <li>1 batterij van 9,3 kWh</li>
+          <li>Omvormer van <span class="pakket-omvormer">5 kW</span> en energiemeter</li>
+          <li>Installatie in huis, tot 10 meter kabel</li>
+          <li>App en uitleg</li>
+          <li class="pakket-niet">Geen stroom bij stroomuitval</li>
+        </ul>
+        <button type="button" class="pakket-knop" onclick="kiesPakket('basis')">Vraag Basis aan</button>
+      </div>
+      <div class="pakket-kaart pakket-kaart--midden" data-pakket="plus">
+        <div class="pakket-kop"><h3>Plus</h3><span class="pakket-badge">Meer opslag</span></div>
+        <p class="pakket-tekst">Voor een hoog verbruik, zoals een warmtepomp of elektrische auto.</p>
+        <div class="pakket-prijs" aria-live="polite">€7.950</div>
+        <div class="pakket-wat">Alpha ESS, 18,6 kWh</div>
+        <ul>
+          <li>2 batterijen, samen 18,6 kWh</li>
+          <li>Omvormer van <span class="pakket-omvormer">5 kW</span> en energiemeter</li>
+          <li>Installatie in huis, tot 10 meter kabel</li>
+          <li>App en uitleg</li>
+          <li class="pakket-niet">Geen stroom bij stroomuitval</li>
+        </ul>
+        <button type="button" class="pakket-knop" onclick="kiesPakket('plus')">Vraag Plus aan</button>
+      </div>
+      <div class="pakket-kaart" data-pakket="premium">
+        <div class="pakket-kop"><h3>Premium</h3><span class="pakket-badge">Met noodstroom</span></div>
+        <p class="pakket-tekst">Veel opslag, en stroom als het net uitvalt.</p>
+        <div class="pakket-prijs" aria-live="polite">€9.450</div>
+        <div class="pakket-wat">Alpha ESS, 18,6 kWh met noodstroom</div>
+        <ul>
+          <li>2 batterijen, samen 18,6 kWh</li>
+          <li>Omvormer van <span class="pakket-omvormer">5 kW</span> en energiemeter</li>
+          <li>Installatie in huis, tot 10 meter kabel</li>
+          <li>App en uitleg</li>
+          <li>Noodstroomkast, aangesloten</li>
+        </ul>
+        <button type="button" class="pakket-knop" onclick="kiesPakket('premium')">Vraag Premium aan</button>
+      </div>
+    </div>
+    <p class="geld-voetnoot">Dit zijn richtprijzen. Je installateur controleert vooraf je meterkast en de plek. Extra werk hoor je altijd eerst, met de prijs erbij. Meer dan 18,6 kWh nodig? <button type="button" class="pakket-link" onclick="kiesPakket('op-maat')">Vraag een prijs op maat</button>.</p>
+  </div>
+</section>
+
 <section id="wizard-sectie" class="wizard-sectie">
   <div class="wizard-inner">
 
     <div class="wizard-progress">
       <div class="wizard-progress-fill" id="wizardProgressFill" style="width:8%"></div>
     </div>
+
+    <p class="pakket-gekozen" id="gekozenPakket" aria-live="polite" hidden></p>
 
     <div class="wizard-slides" id="wizardSlides">
 
@@ -1344,7 +1407,7 @@
           <div class="cc-icon"></div>
           <div class="cc-body">
             <div class="cc-title">Back-up stroom bij stroomuitval</div>
-            <div class="cc-sub">Hiervoor is een extra noodstroomoplossing nodig</div>
+            <div class="cc-sub">Dit zit in het pakket Premium</div>
           </div>
         </div>
         <div class="choice-card" data-value="onafhankelijk" onclick="toggleDoel(this)">
@@ -1394,38 +1457,45 @@
       </div>
     </div>
 
-    <!-- SLIDE 4: Capaciteit -->
-    <div class="wizard-block" id="q4Capaciteit">
+    <!-- SLIDE 4: Pakket -->
+    <div class="wizard-block" id="q4Pakket">
       <div class="wizard-step-label">Vraag 4 van 5</div>
-      <h2 class="wizard-heading">Hoeveel opslagcapaciteit wil je?</h2>
-      <p class="wizard-subhead">Weet je het niet? Kies "Adviseer mij" en wij helpen je.</p>
-      <div class="choice-cards" id="qCapaciteit">
-        <div class="choice-card" data-value="klein" onclick="pickChoice(this,'qCapaciteit',4)">
+      <h2 class="wizard-heading">Welk pakket wil je?</h2>
+      <p class="wizard-subhead">Weet je het niet? Kies dan "Adviseer mij".</p>
+      <div class="choice-cards" id="qPakket">
+        <div class="choice-card" data-value="basis" onclick="pickChoice(this,'qPakket',4)">
           <div class="cc-icon"></div>
           <div class="cc-body">
-            <div class="cc-title">9,3 kWh — 1 batterij</div>
-            <div class="cc-sub">Past bij de meeste huishoudens</div>
+            <div class="cc-title">Basis, 9,3 kWh</div>
+            <div class="cc-sub">1 batterij, past bij de meeste huishoudens</div>
           </div>
         </div>
-        <div class="choice-card" data-value="gemiddeld" onclick="pickChoice(this,'qCapaciteit',4)">
+        <div class="choice-card" data-value="plus" onclick="pickChoice(this,'qPakket',4)">
           <div class="cc-icon"></div>
           <div class="cc-body">
-            <div class="cc-title">18,6 kWh — 2 batterijen</div>
-            <div class="cc-sub">Bij veel verbruik, een warmtepomp of elektrische auto</div>
+            <div class="cc-title">Plus, 18,6 kWh</div>
+            <div class="cc-sub">2 batterijen, bij veel verbruik, een warmtepomp of elektrische auto</div>
           </div>
         </div>
-        <div class="choice-card" data-value="groot" onclick="pickChoice(this,'qCapaciteit',4)">
+        <div class="choice-card" data-value="premium" onclick="pickChoice(this,'qPakket',4)">
+          <div class="cc-icon"></div>
+          <div class="cc-body">
+            <div class="cc-title">Premium, 18,6 kWh met noodstroom</div>
+            <div class="cc-sub">2 batterijen, en stroom als het net uitvalt</div>
+          </div>
+        </div>
+        <div class="choice-card" data-value="op-maat" onclick="pickChoice(this,'qPakket',4)">
           <div class="cc-icon"></div>
           <div class="cc-body">
             <div class="cc-title">Meer dan 18,6 kWh</div>
             <div class="cc-sub">Op maat, we rekenen het voor je uit</div>
           </div>
         </div>
-        <div class="choice-card" data-value="weet-niet" onclick="pickChoice(this,'qCapaciteit',4)">
+        <div class="choice-card" data-value="weet-niet" onclick="pickChoice(this,'qPakket',4)">
           <div class="cc-icon"></div>
           <div class="cc-body">
-            <div class="cc-title">Weet ik niet — adviseer mij</div>
-            <div class="cc-sub">Wij bepalen de beste keuze voor jou</div>
+            <div class="cc-title">Weet ik niet, adviseer mij</div>
+            <div class="cc-sub">We kijken samen wat bij je verbruik past</div>
           </div>
         </div>
       </div>
@@ -1628,8 +1698,8 @@
             <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#2DBD6E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           </svg>
         </div>
-        <div class="voordeel-title">Noodstroom als extra</div>
-        <p class="voordeel-sub">Wil je ook stroom als het net uitvalt? Dat kan met een extra noodstroomoplossing. Vraag ernaar bij je aanvraag.</p>
+        <div class="voordeel-title">Noodstroom met Premium</div>
+        <p class="voordeel-sub">Wil je ook stroom als het net uitvalt? Kies dan Premium. Daar zit een noodstroomkast bij.</p>
       </div>
       <div class="voordeel-card fade-up">
         <div class="voordeel-icon">
@@ -1649,25 +1719,8 @@
 <section style="background:var(--green-50); padding: 72px 2rem;">
   <div style="max-width:var(--max); margin:0 auto;">
     <h2 class="section-title" style="color:var(--green-900); text-align:center; margin-bottom:1rem;">Wat kost een thuisbatterij<br>installatie in 2026?</h2>
-    <p style="text-align:center; color:var(--gray-600); font-size:17px; max-width:660px; margin:0 auto 2.5rem; line-height:1.75;">Een Alpha ESS thuisbatterij kost met installatie ongeveer <strong>€5.700 tot €8.150 inclusief btw</strong>. De prijs hangt af van de grootte en van je aansluiting: 1-fase of 3-fase. Hoe snel je hem terugverdient verschilt per huis. Dat rekenen we eerlijk met je uit.</p>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem; margin-bottom:2.5rem;">
-      <div style="background:var(--white); border-radius:var(--radius); padding:1.5rem; text-align:center;">
-        <div style="font-family:var(--font-display); font-size:28px; color:var(--green-800); margin-bottom:0.4rem;">€5.700 – €5.850</div>
-        <div style="font-weight:500; color:var(--night); margin-bottom:0.3rem;">Alpha ESS 9,3 kWh</div>
-        <div style="font-size:14px; color:var(--gray-600);">1 batterij, past bij de meeste huishoudens</div>
-      </div>
-      <div style="background:var(--white); border-radius:var(--radius); padding:1.5rem; text-align:center; border:2px solid var(--green-400);">
-        <div style="font-family:var(--font-display); font-size:28px; color:var(--green-800); margin-bottom:0.4rem;">€7.950 – €8.150</div>
-        <div style="font-weight:500; color:var(--night); margin-bottom:0.3rem;">Alpha ESS 18,6 kWh</div>
-        <div style="font-size:14px; color:var(--gray-600);">2 batterijen, voor een hoog verbruik</div>
-      </div>
-      <div style="background:var(--white); border-radius:var(--radius); padding:1.5rem; text-align:center;">
-        <div style="font-family:var(--font-display); font-size:28px; color:var(--green-800); margin-bottom:0.4rem;">Btw terug?</div>
-        <div style="font-weight:500; color:var(--night); margin-bottom:0.3rem;">Soms mogelijk</div>
-        <div style="font-size:14px; color:var(--gray-600);">Alleen als je stroom verhandelt met een dynamisch contract</div>
-      </div>
-    </div>
-    <p style="text-align:center; color:var(--gray-600); font-size:15px; line-height:1.7; max-width:680px; margin:0 auto 2rem;">Bij de prijs zit de omvormer, batterij, meter en installatie in huis, met maximaal 10 meter kabel. Een schuur of garage, noodstroom of extra werk in de meterkast kost meer. Dat hoor je altijd vooraf.</p>
+    <p style="text-align:center; color:var(--gray-600); font-size:17px; max-width:660px; margin:0 auto 2.5rem; line-height:1.75;">Een Alpha ESS thuisbatterij kost met installatie ongeveer <strong>€5.700 tot €9.650 inclusief btw</strong>. De prijs hangt af van het <a href="#pakketten" style="color:var(--green-800);">pakket</a> en van je aansluiting: 1-fase of 3-fase. Hoe snel je hem terugverdient verschilt per huis. Dat rekenen we eerlijk met je uit.</p>
+    <p style="text-align:center; color:var(--gray-600); font-size:15px; line-height:1.7; max-width:680px; margin:0 auto 2rem;">Bij de prijs zit de omvormer, batterij, meter en installatie in huis, met maximaal 10 meter kabel. Bij Premium zit ook de noodstroomkast. Een schuur of garage of extra werk in de meterkast kost meer. Dat hoor je altijd vooraf.</p>
     <div style="background:var(--green-800); border-radius:var(--radius); padding:1.5rem 2rem; max-width:680px; margin:0 auto; color:var(--white);">
       <p style="font-size:15px; line-height:1.7; opacity:0.92;"><strong style="color:var(--green-300);">Let op: de salderingsregeling verandert in 2027.</strong> Vanaf dan ontvang je nog maar €0,04–€0,09 per kWh voor stroom die je teruglevert — in plaats van de huidige volledige verrekening. Hoe meer je zelf opslaat, hoe minder je hiervan merkt.</p>
     </div>
@@ -1690,7 +1743,7 @@
       <div class="advies-kaart advies-kaart--let-op">
         <div class="advies-label">Let hierop</div>
         <h3>Ruimte, meterkast en contract</h3>
-        <p>De batterij heeft een droge, vorstvrije plek nodig en ruimte in je meterkast. Wil je stroom bij stroomuitval? Zeg dat dan vooraf, want daar moet de installatie op gemaakt worden.</p>
+        <p>De batterij heeft een droge, vorstvrije plek nodig en ruimte in je meterkast. Wil je stroom bij stroomuitval? Kies dan Premium. De noodstroomkast hangt altijd binnen.</p>
       </div>
       <div class="advies-kaart advies-kaart--niet">
         <div class="advies-label">Beter van niet</div>
@@ -1885,43 +1938,91 @@
 
   // ── WIZARD STATE ──
   let currentSlide = 0;
-  const SLIDE_IDS  = ['q1Zonnepanelen', 'q2Doelen', 'q3Verbruik', 'q4Capaciteit', 'q5Aansluiting', 'contactForm', 'formSuccess'];
+  const SLIDE_IDS  = ['q1Zonnepanelen', 'q2Doelen', 'q3Verbruik', 'q4Pakket', 'q5Aansluiting', 'contactForm', 'formSuccess'];
   const SLIDE_PCTS = [8, 24, 40, 56, 72, 88, 100];
 
   // Alpha ESS SMILE-G3 met installatie in huis (tot 10 meter kabel), inclusief btw, per aansluiting.
-  // Afgerond op €50, prijzen goedgekeurd op 25 december 2026. Gelijk houden met het CRM.
+  // Afgerond op €50, goedgekeurd op 25 en 28 december 2026. Gelijk houden met het CRM.
+  // "crm" zijn de velden waarmee het CRM het pakket herkent.
   const PAKKETTEN = {
-    'klein':     { kwh: '9,3 kWh',  '1-fase': 5700, '3-fase': 5850 },
-    'gemiddeld': { kwh: '18,6 kWh', '1-fase': 7950, '3-fase': 8150 },
+    'basis':   { naam: 'Basis',   wat: '9,3 kWh',                 '1-fase': 5700, '3-fase': 5850, crm: { capaciteit: 'klein',     noodstroom: 'nee' } },
+    'plus':    { naam: 'Plus',    wat: '18,6 kWh',                '1-fase': 7950, '3-fase': 8150, crm: { capaciteit: 'gemiddeld', noodstroom: 'nee' } },
+    'premium': { naam: 'Premium', wat: '18,6 kWh met noodstroom', '1-fase': 9450, '3-fase': 9650, crm: { capaciteit: 'gemiddeld', noodstroom: 'ja' } },
   };
+  const ZONDER_PAKKET = { 'op-maat': { capaciteit: 'groot' }, 'weet-niet': { capaciteit: 'weet-niet' } };
+  const OMVORMER = { '1-fase': '5 kW', '3-fase': '10 kW', 'weet-niet': '5 of 10 kW' };
 
-  function toonBatterijPrijs() {
-    const grootte = getSelectedValue('qCapaciteit') || 'weet-niet';
-    const aansluiting = getSelectedValue('qAansluiting') || 'weet-niet';
-    const slot = 'Dit is nog geen offerte. De installateur doet een laatste check, daardoor kan de prijs nog veranderen.';
-    if (grootte === 'groot') {
-      EnergxOfferte.toonRichtprijs('Rekenen we voor je uit', `Voor meer dan 18,6 kWh maken we een prijs op maat. ${slot}`);
-      return;
-    }
-    const pakketten = PAKKETTEN[grootte] ? [PAKKETTEN[grootte]] : Object.values(PAKKETTEN);
+  // Eén bedrag, of van laag tot hoog als het pakket of de aansluiting nog niet bekend is
+  function prijsTekst(pakketten, aansluiting) {
     const fases = aansluiting === 'weet-niet' ? ['1-fase', '3-fase'] : [aansluiting];
     const prijzen = pakketten.flatMap(p => fases.map(f => p[f]));
     const laag = EnergxOfferte.euro(Math.min(...prijzen));
     const hoog = EnergxOfferte.euro(Math.max(...prijzen));
+    return laag === hoog ? laag : `${laag} – ${hoog}`;
+  }
+
+  function toonPakketPrijzen() {
+    const aansluiting = document.querySelector('input[name="pakketFase"]:checked').value;
+    document.querySelectorAll('.pakket-kaart').forEach(kaart => {
+      kaart.querySelector('.pakket-prijs').textContent = prijsTekst([PAKKETTEN[kaart.dataset.pakket]], aansluiting);
+      kaart.querySelector('.pakket-omvormer').textContent = OMVORMER[aansluiting];
+    });
+  }
+  document.querySelectorAll('input[name="pakketFase"]').forEach(el => el.addEventListener('change', toonPakketPrijzen));
+  toonPakketPrijzen();
+
+  function kiesKaart(groupId, value) {
+    document.querySelectorAll(`#${groupId} .choice-card`).forEach(c => c.classList.toggle('selected', c.dataset.value === value));
+  }
+
+  // Knop op een pakketkaart: pakket en aansluiting alvast invullen en het formulier openen
+  let vooraf = false;
+  function kiesPakket(id) {
+    kiesKaart('qPakket', id);
+    kiesKaart('qAansluiting', document.querySelector('input[name="pakketFase"]:checked').value);
+    vooraf = true;
+    goToSlide(0);
+    document.getElementById('wizard-sectie').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function toonGekozenPakket() {
+    const el = document.getElementById('gekozenPakket');
+    const pakket = PAKKETTEN[getSelectedValue('qPakket')];
+    el.hidden = !pakket || currentSlide === 3 || currentSlide === 6;
+    if (pakket) el.textContent = `Je koos ${pakket.naam}, ${pakket.wat}`;
+  }
+
+  function toonBatterijPrijs() {
+    const keuze = getSelectedValue('qPakket') || 'weet-niet';
+    const aansluiting = getSelectedValue('qAansluiting') || 'weet-niet';
+    const slot = 'Dit is nog geen offerte. De installateur doet een laatste check, daardoor kan de prijs nog veranderen.';
+    if (keuze === 'op-maat') {
+      EnergxOfferte.toonRichtprijs('Rekenen we voor je uit', `Voor meer dan 18,6 kWh maken we een prijs op maat. ${slot}`);
+      return;
+    }
+    const pakket = PAKKETTEN[keuze];
+    const prijs = prijsTekst(pakket ? [pakket] : Object.values(PAKKETTEN), aansluiting);
+    const fase = aansluiting === 'weet-niet' ? '1-fase of 3-fase' : aansluiting;
     EnergxOfferte.toonRichtprijs(
-      laag === hoog ? `ongeveer ${laag}` : `${laag} – ${hoog}`,
-      `Voor ${pakketten.map(p => p.kwh).join(' of ')} op ${fases.join(' of ')}, met installatie in huis tot 10 meter kabel, inclusief btw. ${slot}`
+      prijs.includes('–') ? prijs : `ongeveer ${prijs}`,
+      `Voor ${pakket ? `${pakket.naam}, ${pakket.wat}` : 'Basis, Plus of Premium'} op ${fase}, met installatie in huis tot 10 meter kabel, inclusief btw. ${slot}`
     );
+  }
+
+  // De regel "Je koos ..." en de voortgangsbalk staan boven de vraag en tellen mee in de hoogte
+  function pasHoogteAan() {
+    const track = document.getElementById('wizardSlides');
+    const inner = track.parentElement;
+    const slide = document.getElementById(SLIDE_IDS[currentSlide]);
+    inner.style.height = (track.offsetTop - inner.offsetTop + slide.scrollHeight + 48) + 'px';
   }
 
   function goToSlide(index) {
     currentSlide = index;
     if (index === 5) toonBatterijPrijs();
-    const track = document.getElementById('wizardSlides');
-    const inner = track.parentElement;
-    track.style.transform = `translateX(-${index * 100}%)`;
-    const target = document.getElementById(SLIDE_IDS[index]);
-    inner.style.height = (target.scrollHeight + 48) + 'px';
+    toonGekozenPakket();
+    document.getElementById('wizardSlides').style.transform = `translateX(-${index * 100}%)`;
+    pasHoogteAan();
     const fill = document.getElementById('wizardProgressFill');
     if (fill) fill.style.width = SLIDE_PCTS[index] + '%';
     document.getElementById('wizard-sectie').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1930,6 +2031,10 @@
   function pickChoice(el, groupId, nextSlide) {
     document.querySelectorAll(`#${groupId} .choice-card`).forEach(c => c.classList.remove('selected'));
     el.classList.add('selected');
+    // Pakket en aansluiting al gekozen op een pakketkaart? Dan die vragen overslaan.
+    if (vooraf && nextSlide === 3) {
+      nextSlide = getSelectedValue('qAansluiting') === 'weet-niet' ? 4 : 5;
+    }
     setTimeout(() => goToSlide(nextSlide), 300);
   }
 
@@ -1976,12 +2081,13 @@
     const phone      = document.getElementById('inputTelefoon').value.trim() || undefined;
     const email      = emailEl.value.trim();
 
+    const pakket = getSelectedValue('qPakket') || 'weet-niet';
     const details = {
       zonnepanelen: getSelectedValue('qZonnepanelen'),
       doelen:       getSelectedDoelen(),
       verbruik:     getSelectedValue('qVerbruik'),
-      capaciteit:   getSelectedValue('qCapaciteit'),
       aansluiting:  getSelectedValue('qAansluiting'),
+      ...(PAKKETTEN[pakket]?.crm || ZONDER_PAKKET[pakket]),
     };
 
     const btn = document.querySelector('#contactForm .form-submit');
@@ -2014,15 +2120,7 @@
   }
 
   // Init wizard hoogte
-  (function() {
-    const inner = document.getElementById('wizardSlides').parentElement;
-    const first = document.getElementById('q1Zonnepanelen');
-    if (inner && first) inner.style.height = (first.scrollHeight + 48) + 'px';
-  })();
-  window.addEventListener('load', () => {
-    const inner = document.getElementById('wizardSlides').parentElement;
-    const first = document.getElementById('q1Zonnepanelen');
-    if (inner && first) inner.style.height = (first.scrollHeight + 48) + 'px';
-  });
+  pasHoogteAan();
+  window.addEventListener('load', pasHoogteAan);
 </script>
 </body></html>
